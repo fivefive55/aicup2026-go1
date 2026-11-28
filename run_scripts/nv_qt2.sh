@@ -1,0 +1,3 @@
+cd ~/ff/aicup_player
+nohup sh -c 'while [ ! -f logs/kata2_bg3.done ]; do sleep 30; done; CUDA_VISIBLE_DEVICES=1 NPROC=24 venv/bin/python kata_dump2.py out/kata2_test2.npz data/test2/player_identification_candidates2_public.csv data/test2/player_identification_test2_public.csv data/test2/player_identification_candidates2_private.csv data/test2/player_identification_test2_private.csv > logs/kata2_test2.log 2>&1; echo done > logs/kata2_test2.done' > /dev/null 2>&1 < /dev/null &
+echo queued; tail -n 1 logs/kata2_bg3.log

@@ -1,0 +1,7 @@
+cd ~/ff/aicup_player
+# GPU 2?????????????
+if [ $(nvidia-smi --query-compute-apps=gpu_uuid --format=csv,noheader | grep -c GPU-xxxxxxxx) -ne 0 ]; then echo GPU2_BUSY; exit 1; fi
+nohup sh -c 'CUDA_VISIBLE_DEVICES=2 NPROC=20 venv/bin/python kata_dump3.py out/k3_v3.npz data/v3/player_identification_candidates_val.csv data/v3/player_identification_test_val.csv > logs/k3_v3.log 2>&1; CUDA_VISIBLE_DEVICES=2 NPROC=20 venv/bin/python kata_dump3.py out/k3_bg2.npz data/train_bg2.csv > logs/k3_bg2.log 2>&1; CUDA_VISIBLE_DEVICES=2 NPROC=20 venv/bin/python kata_dump3.py out/k3_test2.npz data/test2/player_identification_candidates2_public.csv data/test2/player_identification_test2_public.csv data/test2/player_identification_candidates2_private.csv data/test2/player_identification_test2_private.csv > logs/k3_test2.log 2>&1; echo done > logs/k3_gpu2.done' > /dev/null 2>&1 < /dev/null &
+# GPU 1?????????? GPU 1 ?????????????????
+nohup sh -c 'while [ ! -f logs/kata2_bg1b.done ]; do sleep 30; done; sleep 20; if [ $(nvidia-smi --query-compute-apps=gpu_uuid --format=csv,noheader | grep -c GPU-xxxxxxxx) -eq 0 ]; then CUDA_VISIBLE_DEVICES=1 NPROC=20 venv/bin/python kata_dump3.py out/k3_bg3.npz data/train_bg3.csv > logs/k3_bg3.log 2>&1; else echo GPU1_BUSY > logs/k3_bg3.log; fi; echo done > logs/k3_gpu1.done' > /dev/null 2>&1 < /dev/null &
+sleep 40; tail -n 1 logs/k3_v3.log

@@ -1,0 +1,6 @@
+cd ~/ff/aicup_player
+nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader
+nvidia-smi --query-compute-apps=gpu_uuid,pid,used_memory --format=csv,noheader
+mkdir -p out
+nohup sh -c 'CUDA_VISIBLE_DEVICES=2 NPROC=40 venv/bin/python seq_dump.py out/seq_v3.npz data/v3/player_identification_candidates_val.csv data/v3/player_identification_test_val.csv > logs/seq_v3.log 2>&1; CUDA_VISIBLE_DEVICES=2 NPROC=40 venv/bin/python seq_dump.py out/seq_v2_7001.npz data/v2_7001/player_identification_candidates_val.csv data/v2_7001/player_identification_test_val.csv > logs/seq_v2.log 2>&1; CUDA_VISIBLE_DEVICES=2 NPROC=40 venv/bin/python seq_dump.py out/seq_test2.npz data/test2/player_identification_candidates2_public.csv data/test2/player_identification_test2_public.csv data/test2/player_identification_candidates2_private.csv data/test2/player_identification_test2_private.csv > logs/seq_test2.log 2>&1; CUDA_VISIBLE_DEVICES=2 NPROC=40 venv/bin/python seq_dump.py out/seq_trainbg.npz data/train_bg.csv > logs/seq_bg.log 2>&1; echo alldone > logs/seq_all.done' > /dev/null 2>&1 < /dev/null &
+sleep 1; echo started

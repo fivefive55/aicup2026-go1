@@ -1,0 +1,3 @@
+cd ~/ff/aicup_player
+CUDA_VISIBLE_DEVICES=2 NPROC=4 timeout 900 venv/bin/python kata_dump2.py /tmp/ff_k20b.npz /tmp/ff_k20.csv 2>&1 | grep -v Warning | tail -2
+venv/bin/python -c "import numpy as np; a=np.load('/tmp/ff_k20.npz'); b=np.load('/tmp/ff_k20b.npz'); print(np.abs(a['resid'].astype(float)-b['resid'].astype(float)).max(), b['resid_std'].astype(float).mean(), np.isfinite(b['resid_w'].astype(float)).all())"

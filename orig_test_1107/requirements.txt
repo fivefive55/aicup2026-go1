@@ -1,0 +1,7 @@
+# PyTorch 另外裝（RTX 50 系列要 CUDA 12.8 以上的版本）：
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+pandas
+numpy
+scipy
+sgfmill
+matplotlib
